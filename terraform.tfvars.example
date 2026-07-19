@@ -1,0 +1,40 @@
+project_name = "vprofile"
+
+aws_region  = "us-east-1"
+aws_profile = "your-aws-cli-profile"
+
+vpc_cidr = "10.0.0.0/16"
+
+availability_zones = [
+  "us-east-1a",
+  "us-east-1b"
+]
+
+public_subnet_cidrs = [
+  "10.0.1.0/24",
+  "10.0.2.0/24"
+]
+
+private_app_subnet_cidrs = [
+  "10.0.11.0/24",
+  "10.0.12.0/24"
+]
+
+private_data_subnet_cidrs = [
+  "10.0.21.0/24",
+  "10.0.22.0/24"
+]
+
+db_name           = "accounts"
+db_username       = "admin"
+db_password       = "REPLACE_WITH_A_STRONG_DATABASE_PASSWORD"
+db_instance_class = "db.t4g.micro"
+
+mq_username = "vprofile"
+mq_password = "REPLACE_WITH_A_STRONG_RABBITMQ_PASSWORD"
+
+# Build the application before running Terraform.
+war_file_path = "../sourcecodeseniorwr/target/vprofile-v2.war"
+
+# Path to the SQL backup used to initialize the accounts database.
+db_backup_file_path = "../sourcecodeseniorwr/src/main/resources/db_backup.sql"
